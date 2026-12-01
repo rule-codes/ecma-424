@@ -1,0 +1,76 @@
+// swift-tools-version: 6.4
+
+import PackageDescription
+
+let package = Package(
+    name: "ecma-424",
+    platforms: [
+        .macOS(.v27),
+        .iOS(.v27),
+        .tvOS(.v27),
+        .watchOS(.v27),
+        .visionOS(.v27),
+    ],
+    products: [
+        .library(name: "ECMA 424", targets: ["ECMA 424"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/ecma", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-4122", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/emailaddress-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Base"]),
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-5962", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ecma-427", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+    ],
+    targets: [
+        .target(
+            name: "ECMA 424",
+            dependencies: [
+                .product(name: "ECMA", package: "ecma"),
+                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "RFC 4122", package: "ietf-rfc-4122"),
+                .product(name: "RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "EmailAddress Standard", package: "emailaddress-standard"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "ISO 5962 License Expression", package: "iso-5962"),
+                .product(name: "ECMA 427", package: "ecma-427"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ]
+        ),
+        .testTarget(
+            name: "ECMA 424 Tests",
+            dependencies: [
+                .target(name: "ECMA 424"),
+                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "ISO 5962 License Expression", package: "iso-5962"),
+            ],
+            path: "Tests/ECMA 424 Tests"
+        ),
+    ],
+    swiftLanguageModes: [.v6]
+)
+
+for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
+}
