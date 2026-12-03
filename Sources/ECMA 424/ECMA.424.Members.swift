@@ -1,6 +1,6 @@
 import Binary
 import Byte
-import EmailAddress_Standard
+import RFC_6531
 import RFC_3987
 import RFC_8259
 import RFC_9110
@@ -37,9 +37,9 @@ extension ECMA.`424`.Members {
     }
 
     /// A BOM comes from a third party: a malformed optional email address reads as absent, and doesn't fail the document.
-    func email(_ key: String) throws(ECMA.`424`.Error) -> EmailAddress? {
+    func email(_ key: String) throws(ECMA.`424`.Error) -> IETF.RFC.`6531`.Mailbox? {
         guard let text = try string(key) else { return nil }
-        return try? EmailAddress(text)
+        return try? IETF.RFC.`6531`.Mailbox(text)
     }
 
     func value<Value>(

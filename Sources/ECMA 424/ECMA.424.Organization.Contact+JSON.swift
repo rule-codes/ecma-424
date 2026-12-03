@@ -1,4 +1,4 @@
-import EmailAddress_Standard
+import RFC_6531
 public import RFC_8259
 
 extension ECMA.`424`.Organization.Contact {
