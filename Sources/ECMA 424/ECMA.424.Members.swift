@@ -39,7 +39,11 @@ extension ECMA.`424`.Members {
     /// A BOM comes from a third party: a malformed optional email address reads as absent, and doesn't fail the document.
     func email(_ key: String) throws(ECMA.`424`.Error) -> IETF.RFC.`6531`.Mailbox? {
         guard let text = try string(key) else { return nil }
-        return try? IETF.RFC.`6531`.Mailbox(text)
+        do throws(IETF.RFC.`6531`.Mailbox.Error) {
+            return try IETF.RFC.`6531`.Mailbox(text)
+        } catch {
+            return nil
+        }
     }
 
     func value<Value>(
