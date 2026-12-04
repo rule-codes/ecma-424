@@ -18,6 +18,7 @@ extension ECMA.`424`.Metadata.Lifecycle {
         switch self {
         case .phase(let phase):
             ECMA.`424`.Members.object([("phase", phase.json)])
+
         case .custom(let name, let description):
             ECMA.`424`.Members.object([
                 ("name", .string(name)),

@@ -18,6 +18,7 @@ extension ECMA.`424`.Metadata.Tools {
         switch self {
         case .components(let components):
             ECMA.`424`.Members.object([("components", ECMA.`424`.Members.array(components.map(\.json)))])
+
         case .legacy(let tools):
             .array(IETF.RFC.`8259`.Array(tools.map(\.json)))
         }
