@@ -1,7 +1,7 @@
 import Binary
 import Byte
-import RFC_6531
 import RFC_3987
+import RFC_6531
 import RFC_8259
 import RFC_9110
 
