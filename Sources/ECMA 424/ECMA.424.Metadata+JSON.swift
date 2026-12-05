@@ -1,5 +1,5 @@
-import RFC_3339
-public import RFC_8259
+import IETF_RFC_3339
+public import IETF_RFC_8259
 
 extension ECMA.`424`.Metadata {
     static let keys: Set<String> = [

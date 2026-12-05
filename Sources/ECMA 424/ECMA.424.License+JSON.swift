@@ -1,5 +1,5 @@
-import RFC_3987
-public import RFC_8259
+import IETF_RFC_3987
+public import IETF_RFC_8259
 
 extension ECMA.`424`.License {
     static let keys: Set<String> = ["bom-ref", "id", "name", "acknowledgement", "text", "url", "licensing", "properties"]

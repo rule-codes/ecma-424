@@ -26,9 +26,9 @@ let package = Package(
             dependencies: [
                 .product(name: "ECMA 424", package: "ecma-424"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
-                .product(name: "RFC 4122", package: "ietf-rfc-4122"),
-                .product(name: "RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "IETF RFC 4122", package: "ietf-rfc-4122"),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "ECMA 427", package: "ecma-427"),
                 .product(name: "ISO 5962 License Expression", package: "iso-5962"),
             ],

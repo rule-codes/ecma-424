@@ -1,9 +1,9 @@
 import Binary
 import Byte
-import RFC_3987
-import RFC_6531
-import RFC_8259
-import RFC_9110
+import IETF_RFC_3987
+import IETF_RFC_6531
+import IETF_RFC_8259
+import IETF_RFC_9110
 
 extension ECMA.`424` {
     struct Members {

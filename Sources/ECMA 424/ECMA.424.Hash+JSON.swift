@@ -1,4 +1,4 @@
-public import RFC_8259
+public import IETF_RFC_8259
 
 extension ECMA.`424`.Hash {
     static let keys: Set<String> = ["alg", "content"]

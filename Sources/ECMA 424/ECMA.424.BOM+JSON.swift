@@ -1,5 +1,5 @@
-import RFC_4122
-public import RFC_8259
+import IETF_RFC_4122
+public import IETF_RFC_8259
 
 extension ECMA.`424`.BOM {
     static let keys: Set<String> = [

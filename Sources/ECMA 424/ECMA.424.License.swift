@@ -1,4 +1,4 @@
-public import RFC_3987
+public import IETF_RFC_3987
 
 extension ECMA.`424` {
     public struct License: Sendable, Hashable {

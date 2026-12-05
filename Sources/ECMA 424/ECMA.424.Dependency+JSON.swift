@@ -1,4 +1,4 @@
-public import RFC_8259
+public import IETF_RFC_8259
 
 extension ECMA.`424`.Dependency {
     static let keys: Set<String> = ["ref", "dependsOn", "provides"]

@@ -1,4 +1,4 @@
-public import RFC_9110
+public import IETF_RFC_9110
 
 extension ECMA.`424` {
     public struct Attachment: Sendable, Hashable {

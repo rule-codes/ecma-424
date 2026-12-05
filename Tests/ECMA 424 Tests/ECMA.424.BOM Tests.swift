@@ -1,8 +1,8 @@
 import Byte
 import ECMA_424
 import ISO_5962_License_Expression
-import RFC_3987
-import RFC_8259
+import IETF_RFC_3987
+import IETF_RFC_8259
 import Testing
 
 enum `ECMA.424.BOM Tests` {}

@@ -2,9 +2,9 @@ import ECMA_424
 import ECMA_427
 import ISO_5962_License_Expression
 import JSON
-import RFC_3339
-import RFC_4122
-import RFC_8259
+import IETF_RFC_3339
+import IETF_RFC_4122
+import IETF_RFC_8259
 import Testing
 
 enum `ECMA.424.BOM Tests` {}

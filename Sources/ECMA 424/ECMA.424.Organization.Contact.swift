@@ -1,4 +1,4 @@
-public import RFC_6531
+public import IETF_RFC_6531
 
 extension ECMA.`424`.Organization {
     public struct Contact: Sendable, Hashable {

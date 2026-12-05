@@ -1,4 +1,4 @@
-public import RFC_3339
+public import IETF_RFC_3339
 
 extension ECMA.`424` {
     public struct Metadata: Sendable, Hashable {

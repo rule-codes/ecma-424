@@ -1,5 +1,5 @@
-public import RFC_8259
-import RFC_9110
+public import IETF_RFC_8259
+import IETF_RFC_9110
 
 extension ECMA.`424`.Attachment {
     static let keys: Set<String> = ["contentType", "encoding", "content"]

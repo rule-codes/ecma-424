@@ -1,5 +1,5 @@
-import RFC_6531
-public import RFC_8259
+import IETF_RFC_6531
+public import IETF_RFC_8259
 
 extension ECMA.`424`.Organization.Contact {
     static let keys: Set<String> = ["bom-ref", "name", "email", "phone"]

@@ -1,5 +1,5 @@
-import RFC_3987
-public import RFC_8259
+import IETF_RFC_3987
+public import IETF_RFC_8259
 
 extension ECMA.`424`.Reference.External {
     static let keys: Set<String> = ["url", "comment", "type", "hashes", "properties"]

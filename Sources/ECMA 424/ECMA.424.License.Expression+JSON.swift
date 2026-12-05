@@ -1,5 +1,5 @@
 import ISO_5962_License_Expression
-public import RFC_8259
+public import IETF_RFC_8259
 
 extension ECMA.`424`.License.Expression {
     static let keys: Set<String> = ["expression", "expressionDetails", "acknowledgement", "bom-ref", "licensing", "properties"]

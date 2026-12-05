@@ -1,4 +1,4 @@
-public import RFC_8259
+public import IETF_RFC_8259
 
 extension ECMA.`424`.License.Acknowledgement {
     public init(json: IETF.RFC.`8259`.Value) throws(ECMA.`424`.Error) {
