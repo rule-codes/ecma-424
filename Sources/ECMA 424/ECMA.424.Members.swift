@@ -30,13 +30,11 @@ extension ECMA.`424`.Members {
         try value(key, Self.iri)
     }
 
-    /// A BOM comes from a third party: a malformed optional media type reads as absent, and doesn't fail the document.
     func mediaType(_ key: String) throws(ECMA.`424`.Error) -> IETF.RFC.`9110`.MediaType? {
         guard let text = try string(key) else { return nil }
         return IETF.RFC.`9110`.MediaType(parsing: text)
     }
 
-    /// A BOM comes from a third party: a malformed optional email address reads as absent, and doesn't fail the document.
     func email(_ key: String) throws(ECMA.`424`.Error) -> IETF.RFC.`6531`.Mailbox? {
         guard let text = try string(key) else { return nil }
         do throws(IETF.RFC.`6531`.Mailbox.Error) {
