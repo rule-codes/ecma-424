@@ -128,14 +128,16 @@ extension ECMA.`424`.Members {
 }
 
 extension ECMA.`424`.Members {
-    static func object(_ members: [(key: String, value: IETF.RFC.`8259`.Value?)]) -> IETF.RFC.`8259`.Value {
+    static func object<let size: Int>(
+        _ members: InlineArray<size, (key: String, value: IETF.RFC.`8259`.Value?)>
+    ) -> IETF.RFC.`8259`.Value {
         var count = 0
-        for member in members where member.value != nil { count += 1 }
+        for index in members.indices where members[index].value != nil { count += 1 }
         guard count > 0 else { return .object(IETF.RFC.`8259`.Object()) }
         var kept: [(key: String, value: IETF.RFC.`8259`.Value)] = []
         kept.reserveCapacity(count)
-        for member in members {
-            if let value = member.value { kept.append((key: member.key, value: value)) }
+        for index in members.indices {
+            if let value = members[index].value { kept.append((key: members[index].key, value: value)) }
         }
         return .object(IETF.RFC.`8259`.Object(kept))
     }
