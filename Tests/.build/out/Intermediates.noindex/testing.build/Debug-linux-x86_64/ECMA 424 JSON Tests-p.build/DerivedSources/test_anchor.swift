@@ -1,1 +1,0 @@
-public func __test_anchor_ECMA_424_JSON_Tests() {}
