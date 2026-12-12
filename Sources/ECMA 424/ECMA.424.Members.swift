@@ -129,11 +129,15 @@ extension ECMA.`424`.Members {
 
 extension ECMA.`424`.Members {
     static func object(_ members: [(key: String, value: IETF.RFC.`8259`.Value?)]) -> IETF.RFC.`8259`.Value {
-        .object(
-            IETF.RFC.`8259`.Object(
-                members.compactMap { member in member.value.map { (key: member.key, value: $0) } }
-            )
-        )
+        var count = 0
+        for member in members where member.value != nil { count += 1 }
+        guard count > 0 else { return .object(IETF.RFC.`8259`.Object()) }
+        var kept: [(key: String, value: IETF.RFC.`8259`.Value)] = []
+        kept.reserveCapacity(count)
+        for member in members {
+            if let value = member.value { kept.append((key: member.key, value: value)) }
+        }
+        return .object(IETF.RFC.`8259`.Object(kept))
     }
 
     static func text(_ value: String?) -> IETF.RFC.`8259`.Value? {
