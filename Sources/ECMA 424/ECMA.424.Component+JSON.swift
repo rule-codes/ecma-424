@@ -1,5 +1,6 @@
 import ECMA_427
 public import IETF_RFC_8259
+import Version
 
 extension ECMA.`424`.Component {
     static let keys: Set<String> = [
@@ -24,7 +25,7 @@ extension ECMA.`424`.Component {
             publisher: try members.string("publisher"),
             group: try members.string("group"),
             name: name,
-            version: try members.string("version"),
+            version: try members.string("version").map(Version.Opaque.init),
             description: try members.string("description"),
             scope: try members.value("scope", Scope.init(json:)),
             hashes: try members.values("hashes", ECMA.`424`.Hash.init(json:)),
@@ -61,7 +62,7 @@ extension ECMA.`424`.Component {
             ("publisher", ECMA.`424`.Members.text(publisher)),
             ("group", ECMA.`424`.Members.text(group)),
             ("name", .string(name)),
-            ("version", ECMA.`424`.Members.text(version)),
+            ("version", ECMA.`424`.Members.text(version?.value)),
             ("description", ECMA.`424`.Members.text(description)),
             ("scope", scope?.json),
             ("hashes", ECMA.`424`.Members.array(hashes.map(\.json))),

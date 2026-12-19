@@ -1,4 +1,5 @@
 public import IETF_RFC_8259
+import Version
 
 extension ECMA.`424`.Tool {
     static let keys: Set<String> = ["vendor", "name", "version", "hashes", "externalReferences"]
@@ -8,7 +9,7 @@ extension ECMA.`424`.Tool {
         self.init(
             vendor: try members.string("vendor"),
             name: try members.string("name"),
-            version: try members.string("version"),
+            version: try members.string("version").map(Version.Opaque.init),
             hashes: try members.values("hashes", ECMA.`424`.Hash.init(json:)),
             externalReferences: try members.values("externalReferences", ECMA.`424`.Reference.External.init(json:))
         )
@@ -18,7 +19,7 @@ extension ECMA.`424`.Tool {
         ECMA.`424`.Members.object([
             ("vendor", ECMA.`424`.Members.text(vendor)),
             ("name", ECMA.`424`.Members.text(name)),
-            ("version", ECMA.`424`.Members.text(version)),
+            ("version", ECMA.`424`.Members.text(version?.value)),
             ("hashes", ECMA.`424`.Members.array(hashes.map(\.json))),
             ("externalReferences", ECMA.`424`.Members.array(externalReferences.map(\.json))),
         ])

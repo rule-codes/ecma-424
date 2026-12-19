@@ -47,7 +47,7 @@ extension `ECMA.424.BOM Tests`.Test.Integration {
     ])
     func `every valid conformance document round-trips through its JSON value and JSON text`(text: String) throws {
         let bom = try `ECMA.424.BOM Tests`.Test.bom(text)
-        #expect(bom.specVersion == "1.7")
+        #expect(bom.specVersion == ECMA.`424`.version)
         #expect(try ECMA.`424`.BOM(json: bom.json) == bom)
         #expect(try `ECMA.424.BOM Tests`.Test.bom(JSON(bom.json).serialize()) == bom)
     }

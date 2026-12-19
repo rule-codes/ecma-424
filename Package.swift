@@ -27,6 +27,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-5962", branch: "main"),
         .package(url: "https://github.com/rule-codes/ecma-427", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/version", branch: "main"),
     ],
     targets: [
         .target(
@@ -44,6 +45,7 @@ let package = Package(
                 .product(name: "ISO 5962 License Expression", package: "iso-5962"),
                 .product(name: "ECMA 427", package: "ecma-427"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Version", package: "version"),
             ]
         ),
         .testTarget(

@@ -1,4 +1,5 @@
 public import ECMA_427
+public import Version
 
 extension ECMA.`424` {
     public struct Component: Sendable, Hashable {
@@ -11,9 +12,7 @@ extension ECMA.`424` {
         public let publisher: String?
         public let group: String?
         public let name: String
-        // swift-linter:disable:next raw concept
-        // REASON: CycloneDX leaves a component's version free-form, often a hash or a date; looked at Version.Semantic and Version.Tools, which would refuse real BOMs.
-        public let version: String?
+        public let version: Version.Opaque?
         public let description: String?
         public let scope: ECMA.`424`.Component.Scope?
         public let hashes: [ECMA.`424`.Hash]
@@ -38,9 +37,7 @@ extension ECMA.`424` {
             publisher: String? = nil,
             group: String? = nil,
             name: String,
-            // swift-linter:disable:next raw concept
-            // REASON: CycloneDX leaves a component's version free-form, often a hash or a date; looked at Version.Semantic and Version.Tools, which would refuse real BOMs.
-            version: String? = nil,
+            version: Version.Opaque? = nil,
             description: String? = nil,
             scope: ECMA.`424`.Component.Scope? = nil,
             hashes: [ECMA.`424`.Hash] = [],

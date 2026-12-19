@@ -1,5 +1,6 @@
 import IETF_RFC_4122
 public import IETF_RFC_8259
+import Version
 
 extension ECMA.`424`.BOM {
     static let keys: Set<String> = [
@@ -16,7 +17,7 @@ extension ECMA.`424`.BOM {
         guard format == ECMA.`424`.format else { throw .invalid("bomFormat") }
         guard let specVersion = try members.string("specVersion") else { throw .missing("specVersion") }
         try self.init(
-            specVersion: specVersion,
+            specVersion: Version::Version.Opaque(specVersion),
             serialNumber: try members.value("serialNumber", Self.serial),
             version: try members.value("version", ECMA.`424`.BOM.Version.init(json:)) ?? .first,
             metadata: try members.value("metadata", ECMA.`424`.Metadata.init(json:)),
@@ -43,7 +44,7 @@ extension ECMA.`424`.BOM {
     public var json: IETF.RFC.`8259`.Value {
         ECMA.`424`.Members.object([
             ("bomFormat", .string(ECMA.`424`.format)),
-            ("specVersion", .string(specVersion)),
+            ("specVersion", .string(specVersion.value)),
             ("serialNumber", serialNumber.map { .string(Self.urn + $0.description) }),
             ("version", version.json),
             ("metadata", metadata?.json),
