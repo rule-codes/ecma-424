@@ -16,7 +16,7 @@ extension ECMA.`424`.Attachment {
 
     public var json: IETF.RFC.`8259`.Value {
         ECMA.`424`.Members.object([
-            ("contentType", ECMA.`424`.Members.text(contentType?.value)),
+            ("contentType", ECMA.`424`.Members.text(contentType?.description)),
             ("encoding", encoding?.json),
             ("content", .string(content)),
         ])
