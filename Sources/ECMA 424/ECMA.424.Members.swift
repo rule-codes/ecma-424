@@ -32,7 +32,11 @@ extension ECMA.`424`.Members {
 
     func mediaType(_ key: String) throws(ECMA.`424`.Error) -> IETF.RFC.`9110`.MediaType? {
         guard let text = try string(key) else { return nil }
-        return try? IETF.RFC.`9110`.MediaType(text)
+        do {
+            return try IETF.RFC.`9110`.MediaType(text)
+        } catch {
+            return nil
+        }
     }
 
     func email(_ key: String) throws(ECMA.`424`.Error) -> IETF.RFC.`6531`.Mailbox? {
