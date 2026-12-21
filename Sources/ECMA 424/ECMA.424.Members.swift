@@ -11,8 +11,8 @@ extension ECMA.`424` {
 
         init(_ json: IETF.RFC.`8259`.Value, known: Swift::Set<Swift::String>) throws(ECMA.`424`.Error) {
             guard let object = json.object else { throw .malformed }
-            if let unknown = object.keys.first(where: { !known.contains($0) }) {
-                throw .unexpected(unknown)
+            if let unknown = object.first(where: { !known.contains($0.key) }) {
+                throw .unexpected(unknown.key)
             }
             self.object = object
         }

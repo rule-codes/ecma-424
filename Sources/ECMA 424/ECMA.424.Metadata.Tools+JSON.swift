@@ -1,6 +1,8 @@
 public import IETF_RFC_8259
 
 extension ECMA.`424`.Metadata.Tools {
+    static let keys: Set<String> = ["components", "services"]
+
     public init(json: IETF.RFC.`8259`.Value) throws(ECMA.`424`.Error) {
         if let array = json.array {
             self = .legacy(
@@ -9,7 +11,7 @@ extension ECMA.`424`.Metadata.Tools {
                 }
             )
         } else {
-            let members = try ECMA.`424`.Members(json, known: ["components", "services"])
+            let members = try ECMA.`424`.Members(json, known: Self.keys)
             self = .components(try members.unique("components", ECMA.`424`.Component.init(json:)))
         }
     }

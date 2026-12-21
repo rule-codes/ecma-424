@@ -1,14 +1,17 @@
 public import IETF_RFC_8259
 
 extension ECMA.`424`.Metadata.Lifecycle {
+    static let phaseKeys: Set<String> = ["phase"]
+    static let customKeys: Set<String> = ["name", "description"]
+
     public init(json: IETF.RFC.`8259`.Value) throws(ECMA.`424`.Error) {
         guard let object = json.object else { throw .malformed }
         if object["phase"] != nil {
-            let members = try ECMA.`424`.Members(json, known: ["phase"])
+            let members = try ECMA.`424`.Members(json, known: Self.phaseKeys)
             guard let phase = try members.value("phase", Phase.init(json:)) else { throw .missing("phase") }
             self = .phase(phase)
         } else {
-            let members = try ECMA.`424`.Members(json, known: ["name", "description"])
+            let members = try ECMA.`424`.Members(json, known: Self.customKeys)
             guard let name = try members.string("name") else { throw .missing("name") }
             self = .custom(name: name, description: try members.string("description"))
         }
