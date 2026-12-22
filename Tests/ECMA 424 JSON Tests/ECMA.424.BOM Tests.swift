@@ -53,6 +53,41 @@ extension `ECMA.424.BOM Tests`.Test.Integration {
     }
 
     @Test
+    func `nested and optional members round-trip, and a BOM without a version is the first one`() throws {
+        let text = #"""
+            {
+              "bomFormat": "CycloneDX",
+              "specVersion": "1.7",
+              "metadata": {
+                "tools": [{ "name": "tool", "externalReferences": [{ "type": "website", "url": "https://example.com/tool" }] }],
+                "licenses": [{ "license": { "id": "Apache-2.0" } }]
+              },
+              "components": [
+                {
+                  "type": "library",
+                  "name": "outer",
+                  "tags": ["cryptography"],
+                  "licenses": [{ "expression": "MIT", "properties": [{ "name": "origin", "value": "manifest" }] }],
+                  "components": [{ "type": "library", "name": "inner" }]
+                }
+              ],
+              "externalReferences": [
+                { "type": "website", "url": "https://example.com", "properties": [{ "name": "origin", "value": "manifest" }] }
+              ],
+              "dependencies": [{ "ref": "library-a", "provides": ["library-b"] }],
+              "properties": [{ "name": "origin", "value": "manifest" }]
+            }
+            """#
+        let bom = try `ECMA.424.BOM Tests`.Test.bom(text)
+        let component = try #require(bom.components.first)
+        #expect(bom.version == .first)
+        #expect(component.tags == ["cryptography"])
+        #expect(component.components.map(\.name) == ["inner"])
+        #expect(bom.dependencies.first?.provides.map(\.value) == ["library-b"])
+        #expect(try ECMA.`424`.BOM(json: bom.json) == bom)
+    }
+
+    @Test
     func `the serial number is a lowercase RFC 4122 UUID behind the urn prefix`() throws {
         let bom = try `ECMA.424.BOM Tests`.Test.bom(`ECMA.424.BOM Tests`.Test.Valid.minimalViable)
         let expected = try IETF.RFC.`4122`.UUID("3e671687-395b-41f5-a30f-a58921a69b79")

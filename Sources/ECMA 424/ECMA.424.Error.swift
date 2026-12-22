@@ -1,5 +1,5 @@
 extension ECMA.`424` {
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
         case malformed
         case missing(String)
         case invalid(String)
@@ -7,3 +7,5 @@ extension ECMA.`424` {
         case duplicate(String)
     }
 }
+
+extension ECMA.`424`.Error: Swift.Hashable {}
