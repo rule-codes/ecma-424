@@ -1,5 +1,5 @@
-import IETF_RFC_4122
 public import IETF_RFC_8259
+import IETF_RFC_9562
 import Version
 
 extension ECMA.`424`.BOM {
@@ -28,12 +28,12 @@ extension ECMA.`424`.BOM {
         )
     }
 
-    static func serial(_ json: IETF.RFC.`8259`.Value) throws(ECMA.`424`.Error) -> IETF.RFC.`4122`.UUID {
+    static func serial(_ json: IETF.RFC.`8259`.Value) throws(ECMA.`424`.Error) -> IETF.RFC.`9562`.UUID {
         guard let text = json.string, text.hasPrefix(urn) else { throw .malformed }
         let uuid = String(text.dropFirst(urn.count))
-        let parsed: IETF.RFC.`4122`.UUID
-        do throws(IETF.RFC.`4122`.UUID.Error) {
-            parsed = try IETF.RFC.`4122`.UUID(uuid)
+        let parsed: IETF.RFC.`9562`.UUID
+        do throws(IETF.RFC.`9562`.UUID.Error) {
+            parsed = try IETF.RFC.`9562`.UUID(uuid)
         } catch {
             throw .malformed
         }

@@ -3,7 +3,7 @@ import ECMA_427
 import ISO_5962_License_Expression
 import JSON
 import IETF_RFC_3339
-import IETF_RFC_4122
+import IETF_RFC_9562
 import IETF_RFC_8259
 import Testing
 
@@ -90,7 +90,7 @@ extension `ECMA.424.BOM Tests`.Test.Integration {
     @Test
     func `the serial number is a lowercase RFC 4122 UUID behind the urn prefix`() throws {
         let bom = try `ECMA.424.BOM Tests`.Test.bom(`ECMA.424.BOM Tests`.Test.Valid.minimalViable)
-        let expected = try IETF.RFC.`4122`.UUID("3e671687-395b-41f5-a30f-a58921a69b79")
+        let expected = try IETF.RFC.`9562`.UUID("3e671687-395b-41f5-a30f-a58921a69b79")
         #expect(bom.serialNumber == expected)
         #expect(bom.json["serialNumber"] == "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79")
         #expect(bom.version == .first)

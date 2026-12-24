@@ -1,10 +1,10 @@
-public import IETF_RFC_4122
+public import IETF_RFC_9562
 public import Version
 
 extension ECMA.`424` {
     public struct BOM: Sendable, Hashable {
         public let specVersion: Version::Version.Opaque
-        public let serialNumber: IETF.RFC.`4122`.UUID?
+        public let serialNumber: IETF.RFC.`9562`.UUID?
         public let version: ECMA.`424`.BOM.Version
         public let metadata: ECMA.`424`.Metadata?
         public let components: [ECMA.`424`.Component]
@@ -14,7 +14,7 @@ extension ECMA.`424` {
 
         public init(
             specVersion: Version::Version.Opaque = ECMA.`424`.version,
-            serialNumber: IETF.RFC.`4122`.UUID? = nil,
+            serialNumber: IETF.RFC.`9562`.UUID? = nil,
             version: ECMA.`424`.BOM.Version = .first,
             metadata: ECMA.`424`.Metadata? = nil,
             components: [ECMA.`424`.Component] = [],
