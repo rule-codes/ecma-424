@@ -117,17 +117,18 @@ extension ECMA.`424`.Members {
 }
 
 extension ECMA.`424`.Members {
-    static let alphabet: [Byte] = "0123456789abcdef".utf8.map(Byte.init(bitPattern:))
+    static let alphabet = Binary.Base.`16`.Alphabet("0123456789abcdef", case: .ignored)
 
     static func bytes(_ text: String, _ key: String) throws(ECMA.`424`.Error) -> [Byte] {
-        guard let bytes = Binary.Base.`16`.decode(text.lowercased(), alphabet: alphabet) else {
+        do throws(Binary.Base.Decode.Error) {
+            return try alphabet.decode(text)
+        } catch {
             throw .invalid(key)
         }
-        return bytes
     }
 
     static func hex(_ bytes: [Byte]) -> String {
-        Binary.Base.`16`.encode(bytes, alphabet: alphabet)
+        alphabet.encode(bytes)
     }
 }
 
