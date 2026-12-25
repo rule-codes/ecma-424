@@ -9,7 +9,7 @@ extension ECMA.`424`.Tool {
         self.init(
             vendor: try members.string("vendor"),
             name: try members.string("name"),
-            version: try members.string("version").map(Version.Opaque.init),
+            version: try members.string("version").map { Version.Opaque($0) },
             hashes: try members.values("hashes", ECMA.`424`.Hash.init(json:)),
             externalReferences: try members.values("externalReferences", ECMA.`424`.Reference.External.init(json:))
         )

@@ -25,7 +25,7 @@ extension ECMA.`424`.Component {
             publisher: try members.string("publisher"),
             group: try members.string("group"),
             name: name,
-            version: try members.string("version").map(Version.Opaque.init),
+            version: try members.string("version").map { Version.Opaque($0) },
             description: try members.string("description"),
             scope: try members.value("scope", Scope.init(json:)),
             hashes: try members.values("hashes", ECMA.`424`.Hash.init(json:)),
