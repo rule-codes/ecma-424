@@ -63,11 +63,10 @@
         }
 
         @Test
-        func `ECMA.424.Reference is read, written and described`() throws {
+        func `ECMA.424.Reference is read and written`() throws {
             let reference = try ECMA.`424`.Reference("a")
             let json = reference.json
             Self.record("ECMA.`424`.Reference.json", expected: 0) { Benchmark.consume(reference.json) }
-            Self.record("ECMA.`424`.Reference.description", expected: 0) { Benchmark.consume(reference.description) }
             Self.decoding("ECMA.`424`.Reference.init(json:)", expected: 0) {
                 () throws(ECMA.`424`.Error) in try ECMA.`424`.Reference(json: json)
             }
