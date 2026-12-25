@@ -28,6 +28,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ecma-427", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/version", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -46,6 +47,7 @@ let package = Package(
                 .product(name: "ECMA 427", package: "ecma-427"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Version", package: "version"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .testTarget(

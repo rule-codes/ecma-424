@@ -1,25 +1,18 @@
+import Product_Macro
 public import Version
 
 extension ECMA.`424` {
+    @Memberwise
     public struct Tool: Sendable, Hashable {
+        @Default(nil)
         public let vendor: String?
+        @Default(nil)
         public let name: String?
+        @Default(nil)
         public let version: Version.Opaque?
+        @Default([])
         public let hashes: [ECMA.`424`.Hash]
+        @Default([])
         public let externalReferences: [ECMA.`424`.Reference.External]
-
-        public init(
-            vendor: String? = nil,
-            name: String? = nil,
-            version: Version.Opaque? = nil,
-            hashes: [ECMA.`424`.Hash] = [],
-            externalReferences: [ECMA.`424`.Reference.External] = []
-        ) {
-            self.vendor = vendor
-            self.name = name
-            self.version = version
-            self.hashes = hashes
-            self.externalReferences = externalReferences
-        }
     }
 }
