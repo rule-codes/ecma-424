@@ -5,11 +5,9 @@ extension ECMA.`424`.Metadata.Lifecycle {
     static let customKeys: Set<String> = ["name", "description"]
 
     public init(json: IETF.RFC.`8259`.Value) throws(ECMA.`424`.Error) {
-        guard let object = json.object else { throw .malformed }
-        if object["phase"] != nil {
-            let members = try ECMA.`424`.Members(json, known: Self.phaseKeys)
-            guard let phase = try members.value("phase", Phase.init(json:)) else { throw .missing("phase") }
-            self = .phase(phase)
+        if let phase = json.object?["phase"] {
+            _ = try ECMA.`424`.Members(json, known: Self.phaseKeys)
+            self = .phase(try ECMA.`424`.Members.within("phase", phase, Phase.init(json:)))
         } else {
             let members = try ECMA.`424`.Members(json, known: Self.customKeys)
             guard let name = try members.string("name") else { throw .missing("name") }

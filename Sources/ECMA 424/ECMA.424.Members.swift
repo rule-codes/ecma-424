@@ -133,7 +133,6 @@ extension ECMA.`424`.Members {
     ) -> IETF.RFC.`8259`.Value {
         var count = 0
         for index in members.indices where members[index].value != nil { count += 1 }
-        guard count > 0 else { return .object(IETF.RFC.`8259`.Object()) }
         var kept: [(key: String, value: IETF.RFC.`8259`.Value)] = []
         kept.reserveCapacity(count)
         for index in members.indices {

@@ -118,6 +118,15 @@ extension `ECMA.424.BOM Tests`.Test.`Edge Case` {
     }
 
     @Test
+    func `a serial number that is not text or has no urn prefix is refused`() {
+        for serial: IETF.RFC.`8259`.Value in [1, "3e671687-395b-41f5-a30f-a58921a69b79"] {
+            #expect(throws: ECMA.`424`.Error.invalid("serialNumber")) {
+                try ECMA.`424`.BOM(json: ["bomFormat": "CycloneDX", "specVersion": "1.7", "serialNumber": serial])
+            }
+        }
+    }
+
+    @Test
     func `a license expression that does not parse is refused`() {
         #expect(throws: ECMA.`424`.Error.invalid("expression")) {
             try ECMA.`424`.License.Choice(json: ["expression": "MIT AND"])
