@@ -18,7 +18,7 @@ extension ECMA.`424`.BOM {
 extension ECMA.`424`.BOM.Version {
     public static var first: Self { Self(count: .one) }
 
-    public func successor() -> Self {
-        Self(count: count + .one)
+    public func successor() throws(Cardinal.Error) -> Self {
+        Self(count: try count.add.exact(.one))
     }
 }

@@ -57,6 +57,7 @@ let package = Package(
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "ISO 5962 License Expression", package: "iso-5962"),
             ],
             path: "Tests/ECMA 424 Tests"

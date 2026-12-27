@@ -1,4 +1,5 @@
 import Byte
+import Cardinal
 import ECMA_424
 import IETF_RFC_3987
 import IETF_RFC_8259
@@ -44,10 +45,16 @@ extension `ECMA.424.BOM Tests`.Test.Unit {
         let bom = try ECMA.`424`.BOM()
         #expect(bom.version == .first)
         #expect(bom.json["version"] == 1)
-        let next = bom.version.successor()
+        let next = try bom.version.successor()
         #expect(next > bom.version)
         #expect(next.json == 2)
         #expect(try ECMA.`424`.BOM.Version(json: 2) == next)
+    }
+
+    @Test
+    func `the largest BOM version has no successor`() throws {
+        let largest = try ECMA.`424`.BOM.Version(.max)
+        #expect(throws: Cardinal.Error.overflow) { try largest.successor() }
     }
 }
 
