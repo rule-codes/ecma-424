@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/ECMA 424/ECMA.424.Members.swift ECMA.`424`.Members.object comparison",
+    "digest": "e8d32e197842dc23",
+    "claim": "unnoticeable",
+    "reason": "The comparison only counts the members for `kept.reserveCapacity(count)`; the loop below decides by itself which members are kept, so another count changes the space reserved and never the object.",
+    "writer": 9875
+  }
+]
