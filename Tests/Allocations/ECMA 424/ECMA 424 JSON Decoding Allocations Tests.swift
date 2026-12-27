@@ -6,11 +6,6 @@
     import ISO_5962_License_Expression
     import Testing
 
-    /// Hand counts of the declarations the tool has no value for: each `init(json:)` reads the JSON that
-    /// the same type's `json` wrote, and the rest are called on the smallest value of their type. Reading
-    /// an object allocates nothing; each `json` that builds an object allocates its members, and
-    /// `Metadata.Tools` its array of tools. `Hash` converts its content between bytes and hex
-    /// text. `License.Expression` parses its SPDX expression.
     extension Allocations {
         static func decoding<Value>(_ call: String, expected: UInt, _ decode: () throws(ECMA.`424`.Error) -> Value) {
             Self.record(call, expected: expected) {

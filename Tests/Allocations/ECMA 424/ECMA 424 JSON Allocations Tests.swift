@@ -3,8 +3,6 @@
     import ECMA_424
     import Testing
 
-    /// Each `json` builds the JSON object or array it returns: its members are one allocation, and a
-    /// nested object or array is one more.
     extension Allocations {
         @Test
         func `ECMA.424.Attachment.json builds its object`() {
