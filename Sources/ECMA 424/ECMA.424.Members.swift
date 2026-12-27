@@ -1,6 +1,6 @@
-import Binary
 import Byte
 import IETF_RFC_3987
+import IETF_RFC_4648
 import IETF_RFC_6531
 import IETF_RFC_8259
 import IETF_RFC_9110
@@ -117,18 +117,13 @@ extension ECMA.`424`.Members {
 }
 
 extension ECMA.`424`.Members {
-    static let alphabet = Binary.Base.`16`.Alphabet("0123456789abcdef", case: .ignored)
-
     static func bytes(_ text: String, _ key: String) throws(ECMA.`424`.Error) -> [Byte] {
-        do throws(Binary.Base.Decode.Error) {
-            return try alphabet.decode(text)
-        } catch {
-            throw .invalid(key)
-        }
+        guard let bytes = IETF.RFC.`4648`.Base16.decode(text) else { throw .invalid(key) }
+        return bytes
     }
 
     static func hex(_ bytes: [Byte]) -> String {
-        alphabet.encode(bytes)
+        String.hex(bytes, case: .lower)
     }
 }
 
