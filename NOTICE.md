@@ -33,6 +33,8 @@ This document and the information contained herein is provided on an “AS IS”
 The bills of materials in `ECMA.424.BOM.Test.Valid.swift` and `ECMA.424.BOM.Test.Invalid.swift` in `Tests/ECMA 424 JSON Tests` are copied from the CycloneDX 1.7 conformance suite (https://github.com/CycloneDX/specification, tools/src/test/resources/1.7), under the licence below.
 
 ```
+CycloneDX Specification is Copyright (c) OWASP Foundation. All Rights Reserved.
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
