@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "ECMA 424", targets: ["ECMA 424"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ecma", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ecma-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
@@ -34,7 +34,7 @@ let package = Package(
         .target(
             name: "ECMA 424",
             dependencies: [
-                .product(name: "ECMA", package: "ecma"),
+                .product(name: "ECMA", package: "ecma-publications"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
