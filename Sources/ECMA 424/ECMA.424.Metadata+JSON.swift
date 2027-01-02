@@ -34,14 +34,14 @@ extension ECMA.`424`.Metadata {
     public var json: IETF.RFC.`8259`.Value {
         ECMA.`424`.Members.object([
             ("timestamp", timestamp.map { .string($0.description) }),
-            ("lifecycles", ECMA.`424`.Members.array(lifecycles.map(\.json))),
+            ("lifecycles", ECMA.`424`.Members.array(lifecycles.map { $0.json })),
             ("tools", tools?.json),
             ("manufacturer", manufacturer?.json),
-            ("authors", ECMA.`424`.Members.array(authors.map(\.json))),
+            ("authors", ECMA.`424`.Members.array(authors.map { $0.json })),
             ("component", component?.json),
             ("supplier", supplier?.json),
-            ("licenses", ECMA.`424`.Members.array(licenses.map(\.json))),
-            ("properties", ECMA.`424`.Members.array(properties.map(\.json))),
+            ("licenses", ECMA.`424`.Members.array(licenses.map { $0.json })),
+            ("properties", ECMA.`424`.Members.array(properties.map { $0.json })),
         ])
     }
 }

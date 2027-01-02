@@ -16,8 +16,8 @@ extension ECMA.`424`.Dependency {
     public var json: IETF.RFC.`8259`.Value {
         ECMA.`424`.Members.object([
             ("ref", ref.json),
-            ("dependsOn", ECMA.`424`.Members.array(dependsOn.map(\.json))),
-            ("provides", ECMA.`424`.Members.array(provides.map(\.json))),
+            ("dependsOn", ECMA.`424`.Members.array(dependsOn.map { $0.json })),
+            ("provides", ECMA.`424`.Members.array(provides.map { $0.json })),
         ])
     }
 }

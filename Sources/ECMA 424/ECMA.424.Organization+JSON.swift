@@ -18,8 +18,8 @@ extension ECMA.`424`.Organization {
         ECMA.`424`.Members.object([
             ("bom-ref", reference?.json),
             ("name", ECMA.`424`.Members.text(name)),
-            ("url", ECMA.`424`.Members.strings(url.map(\.value))),
-            ("contact", ECMA.`424`.Members.array(contact.map(\.json))),
+            ("url", ECMA.`424`.Members.strings(url.map { $0.value })),
+            ("contact", ECMA.`424`.Members.array(contact.map { $0.json })),
         ])
     }
 }

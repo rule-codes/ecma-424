@@ -20,8 +20,8 @@ extension ECMA.`424`.Tool {
             ("vendor", ECMA.`424`.Members.text(vendor)),
             ("name", ECMA.`424`.Members.text(name)),
             ("version", ECMA.`424`.Members.text(version?.value)),
-            ("hashes", ECMA.`424`.Members.array(hashes.map(\.json))),
-            ("externalReferences", ECMA.`424`.Members.array(externalReferences.map(\.json))),
+            ("hashes", ECMA.`424`.Members.array(hashes.map { $0.json })),
+            ("externalReferences", ECMA.`424`.Members.array(externalReferences.map { $0.json })),
         ])
     }
 }

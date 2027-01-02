@@ -48,10 +48,10 @@ extension ECMA.`424`.BOM {
             ("serialNumber", serialNumber.map { .string(Self.urn + $0.description) }),
             ("version", version.json),
             ("metadata", metadata?.json),
-            ("components", ECMA.`424`.Members.array(components.map(\.json))),
-            ("externalReferences", ECMA.`424`.Members.array(externalReferences.map(\.json))),
-            ("dependencies", ECMA.`424`.Members.array(dependencies.map(\.json))),
-            ("properties", ECMA.`424`.Members.array(properties.map(\.json))),
+            ("components", ECMA.`424`.Members.array(components.map { $0.json })),
+            ("externalReferences", ECMA.`424`.Members.array(externalReferences.map { $0.json })),
+            ("dependencies", ECMA.`424`.Members.array(dependencies.map { $0.json })),
+            ("properties", ECMA.`424`.Members.array(properties.map { $0.json })),
         ])
     }
 }

@@ -22,8 +22,8 @@ extension ECMA.`424`.Reference.External {
             ("url", .string(url.value)),
             ("comment", ECMA.`424`.Members.text(comment)),
             ("type", kind.json),
-            ("hashes", ECMA.`424`.Members.array(hashes.map(\.json))),
-            ("properties", ECMA.`424`.Members.array(properties.map(\.json))),
+            ("hashes", ECMA.`424`.Members.array(hashes.map { $0.json })),
+            ("properties", ECMA.`424`.Members.array(properties.map { $0.json })),
         ])
     }
 }

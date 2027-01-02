@@ -19,10 +19,10 @@ extension ECMA.`424`.Metadata.Tools {
     public var json: IETF.RFC.`8259`.Value {
         switch self {
         case .components(let components):
-            ECMA.`424`.Members.object([("components", ECMA.`424`.Members.array(components.map(\.json)))])
+            ECMA.`424`.Members.object([("components", ECMA.`424`.Members.array(components.map { $0.json }))])
 
         case .legacy(let tools):
-            .array(IETF.RFC.`8259`.Array(tools.map(\.json)))
+            .array(IETF.RFC.`8259`.Array(tools.map { $0.json }))
         }
     }
 }

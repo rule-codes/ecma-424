@@ -29,7 +29,7 @@ extension ECMA.`424`.License.Expression {
             ("expression", .string(value.description)),
             ("acknowledgement", acknowledgement?.json),
             ("bom-ref", reference?.json),
-            ("properties", ECMA.`424`.Members.array(properties.map(\.json))),
+            ("properties", ECMA.`424`.Members.array(properties.map { $0.json })),
         ])
     }
 }

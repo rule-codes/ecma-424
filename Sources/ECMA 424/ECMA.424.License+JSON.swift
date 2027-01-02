@@ -38,7 +38,7 @@ extension ECMA.`424`.License {
             ("acknowledgement", acknowledgement?.json),
             ("text", text?.json),
             ("url", ECMA.`424`.Members.text(url?.value)),
-            ("properties", ECMA.`424`.Members.array(properties.map(\.json))),
+            ("properties", ECMA.`424`.Members.array(properties.map { $0.json })),
         ])
     }
 }
